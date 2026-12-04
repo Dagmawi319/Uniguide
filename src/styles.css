@@ -62,26 +62,26 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.5rem;
+  --background: oklch(0.155 0.016 255);
+  --foreground: oklch(0.96 0.007 240);
+  --card: oklch(0.195 0.019 255);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.02 255);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.82 0.14 183);
+  --primary-foreground: oklch(0.19 0.035 185);
+  --secondary: oklch(0.245 0.018 255);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.225 0.018 255);
+  --muted-foreground: oklch(0.67 0.017 245);
+  --accent: oklch(0.27 0.031 190);
+  --accent-foreground: var(--primary);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.3 0.018 255);
+  --input: var(--border);
+  --ring: var(--primary);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +140,42 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0;
   }
 }
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --color-warning: oklch(0.83 0.13 80);
+}
+
+h1, h2, h3 { font-family: 'Manrope', sans-serif; letter-spacing: 0; }
+.app-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh; }
+.app-sidebar { background: var(--card); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 30px 20px 20px; }
+.nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); color: var(--muted-foreground); font-size: 14px; font-weight: 500; transition: background .2s, color .2s; }
+.nav-item:hover { background: var(--secondary); color: var(--foreground); }
+.nav-item[data-status=active] { background: var(--accent); color: var(--primary); }
+.content-wrap { max-width: 1400px; margin-inline: auto; padding: 38px 42px; }
+.discovery-intro { position: relative; overflow: hidden; min-height: 288px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.discovery-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.discovery-shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--background) 3%, color-mix(in oklch, var(--background) 92%, transparent) 38%, color-mix(in oklch, var(--background) 20%, transparent)); }
+.intro-content { position: relative; max-width: 710px; padding: 38px 42px; }
+.university-photo { width: 100%; height: 170px; object-fit: cover; }
+.university-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); transition: transform .2s, border-color .2s; }
+.university-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+.brand-mark { width: 38px; height: 38px; color: var(--primary); flex-shrink: 0; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); display: inline-block; }
+.knowledge-row { border-bottom: 1px solid var(--border); padding: 20px 0; }
+.chat-surface { height: calc(100vh - 81px); display: grid; grid-template-columns: 230px minmax(0,1fr); }
+.chat-thread-list { border-right: 1px solid var(--border); padding: 24px 16px; overflow-y: auto; }
+.chat-window { min-width: 0; display: flex; flex-direction: column; height: 100%; }
+.chat-welcome { max-width: 680px; width: 100%; margin: auto; padding: 32px; }
+.source-item { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.form-field { display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+.form-field input, .form-field textarea, .form-field select, .filter-select { border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); color: var(--foreground); padding: 11px 12px; outline: none; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--primary); }
+@media(max-width: 1000px) { .app-shell { grid-template-columns: 190px minmax(0,1fr); } .app-sidebar { padding-inline: 12px; } .content-wrap { padding: 28px; } .intro-content { padding: 32px 28px; } .chat-surface { grid-template-columns: 180px minmax(0,1fr); } }
+@media(max-width: 700px) { .app-shell { display: block; } .app-sidebar { position: fixed; z-index: 30; bottom: 0; top: auto; width: 100%; height: 66px; padding: 5px; border-top: 1px solid var(--border); border-right: none; } .app-sidebar nav { display: flex; justify-content: space-around; margin: 0; } .nav-item { flex-direction: column; gap: 3px; padding: 7px 10px; font-size: 10px; } .desktop-only { display: none !important; } .content-wrap { padding: 24px 18px 90px; } .intro-content { padding: 28px 20px; } .discovery-intro { min-height: 290px; } .discovery-shade { background: color-mix(in oklch, var(--background) 85%, transparent); } .chat-surface { height: calc(100dvh - 140px); grid-template-columns: 1fr; } .chat-thread-list { display: none; } .chat-welcome { padding: 20px; } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
