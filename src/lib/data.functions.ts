@@ -73,8 +73,9 @@ export const saveKnowledge = createServerFn({ method: "POST" }).middleware([requ
   const { generateEmbeddings } = await import('@lovable.dev/ai-gateway');
   const embeddings = await generateEmbeddings({ model: 'google/gemini-embedding-2', input: `${data.title}\n${data.category}\n${data.content}` });
   const embedding = embeddings.data[0]?.embedding;
-  if (!embedding) throw new Error("Information could not be indexed. Your changes have not been saved.");
-  const payload = { ...data, embedding, updated_by: context.userId };
+  if (!Array.isArray(embedding)) throw new Error("Information could not be indexed. Your changes have not been saved.");
+  const { id: recordId, ...fields } = data;
+  const payload = { ...fields, embedding, updated_by: context.userId };
   const result = data.id ? await context.supabase.from('knowledge_records').update(payload).eq('id', data.id).eq('university_id', data.university_id) : await context.supabase.from('knowledge_records').insert({ ...payload, created_by: context.userId });
   if (result.error) throw new Error("Could not save the university information.");
   return { ok: true };
@@ -85,7 +86,8 @@ export const saveUniversity = createServerFn({ method: 'POST' }).middleware([req
   .handler(async ({ context, data }) => {
     const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'super_admin' });
     if (role.error || !role.data) throw new Error('Only a super administrator can manage universities.');
-    const result = data.id ? await context.supabase.from('universities').update(data).eq('id', data.id) : await context.supabase.from('universities').insert(data);
+    const { id, ...fields } = data;
+    const result = id ? await context.supabase.from('universities').update(fields).eq('id', id) : await context.supabase.from('universities').insert(fields);
     if (result.error) throw new Error('Could not save this university. Check that its URL name is unique.');
     return { ok: true };
   });
