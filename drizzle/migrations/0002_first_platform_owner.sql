@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION public.assign_first_platform_owner() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF lower(NEW.email)='dagmawiaddisu319@gmail.com' AND NEW.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'super_admin') ON CONFLICT DO NOTHING; END IF; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.assign_first_platform_owner() FROM public,anon,authenticated;
+CREATE TRIGGER assign_platform_owner_signup AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_first_platform_owner();
+CREATE TRIGGER assign_platform_owner_confirm AFTER UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_first_platform_owner();
+INSERT INTO public.user_roles(user_id,role) SELECT id,'super_admin'::public.app_role FROM auth.users WHERE lower(email)='dagmawiaddisu319@gmail.com' AND email_confirmed_at IS NOT NULL ON CONFLICT DO NOTHING;

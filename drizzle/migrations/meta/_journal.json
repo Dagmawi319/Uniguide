@@ -8,6 +8,20 @@
       "when": 1796397777766,
       "tag": "0000_uniguide_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796751145683,
+      "tag": "0001_profile_trigger_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796751243363,
+      "tag": "0002_first_platform_owner",
+      "breakpoints": true
     }
   ]
 }
