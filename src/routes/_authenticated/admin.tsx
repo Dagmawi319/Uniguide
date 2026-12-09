@@ -158,7 +158,7 @@ function Admin() {
           );
         })}
       </div>
-      <div className="my-7 flex gap-3 border-b border-border pb-3">
+      <div className="my-7 flex flex-wrap gap-3 border-b border-border pb-3">
         {["Knowledge base", ...(superAdmin ? ["Universities", "Administrators"] : [])].map((t) => (
           <Button key={t} variant={tab === t ? "secondary" : "ghost"} onClick={() => setTab(t)}>
             {t}
@@ -277,7 +277,7 @@ function Admin() {
       {tab === "Administrators" && (
         <>
           <div className="mb-6 text-xs text-muted-foreground">
-            Account ID: <code className="select-all">{account.profile?.id}</code>
+            Account ID: <code className="break-all select-all">{account.profile?.id}</code>
           </div>
           {data.assignments.length ? (
             data.assignments.map((a) => (
@@ -307,7 +307,7 @@ function Admin() {
           if (!open && !busy) setEditor(null);
         }}
       >
-        <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto">
+        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto px-4 sm:px-6">
           <DialogTitle>
             {editor === "knowledge"
               ? record
@@ -398,7 +398,7 @@ function Admin() {
                     required
                   />
                 </label>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="form-field">
                     City
                     <input name="city" defaultValue={university?.city} required />
