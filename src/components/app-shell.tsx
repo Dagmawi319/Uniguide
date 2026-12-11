@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   LogOut,
   Globe2,
+  Scale,
 } from "lucide-react";
 import { BrandMark } from "./brand";
 import { useSession } from "./session";
@@ -50,6 +51,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link to="/universities" className="nav-item">
             <Building2 size={18} />
             <span>Universities</span>
+          </Link>
+          <Link to="/compare" className="nav-item">
+            <Scale size={18} />
+            <span>Compare</span>
           </Link>
           <Link to="/chat" className="nav-item">
             <MessageSquare size={18} />

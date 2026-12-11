@@ -11,4 +11,6 @@
 - [x] Review discovery, sign-up, saved chats, admin access, and mobile layouts; fix verified issues.
 - [x] Add Strathmore University, JKUAT, Moi University, and USIU-Africa with current official-source information.
 
-Later releases: voice, document ingestion, expanded program/admissions workflows, comparison, notifications, calendar, events, and advanced analytics.
+- [x] Add worldwide universities, compare page, home stats, richer profile tabs and university-aware chat suggestions.
+
+Later releases: voice, document ingestion, expanded program/admissions workflows, notifications, calendar, events, and advanced analytics.

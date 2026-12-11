@@ -69,6 +69,13 @@ function UniversityProfile() {
         >
           Official website <ExternalLink size={12} />
         </a>
+        <Link
+          to="/compare"
+          search={{ ids: u.id }}
+          className="ml-5 inline-flex items-center gap-2 text-primary"
+        >
+          Compare with others
+        </Link>
       </div>
       <div className="mt-8 flex gap-2 overflow-x-auto border-b border-border pb-3">
         {categories.map((c) => (
@@ -79,6 +86,9 @@ function UniversityProfile() {
             onClick={() => setCategory(c)}
           >
             {c}
+            {data.records.some((r) => r.university_id === u.id && r.category === c) && (
+              <span className="size-1.5 rounded-full bg-primary" />
+            )}
           </Button>
         ))}
       </div>

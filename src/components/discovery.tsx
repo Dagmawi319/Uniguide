@@ -70,11 +70,28 @@ export function Discovery({ full = false }: { full?: boolean }) {
             <br className="hidden md:block" /> Everything you need for your next chapter, in one
             place.
           </p>
-          <Button className="mt-6" asChild>
-            <Link to="/chat">
-              <MessageSquare size={16} /> Ask Uni-Guide <ArrowUpRight size={16} />
-            </Link>
-          </Button>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button asChild>
+              <Link to="/chat">
+                <MessageSquare size={16} /> Ask Uni-Guide <ArrowUpRight size={16} />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/compare">Compare universities</Link>
+            </Button>
+          </div>
+          <div className="stat-strip mt-8 max-w-md">
+            {[
+              [data.universities.length, "Universities"],
+              [new Set(data.universities.map((u) => u.country)).size, "Countries"],
+              [data.records.length, "Official records"],
+            ].map(([n, l]) => (
+              <div key={String(l)}>
+                <div className="font-heading text-2xl font-bold">{n}</div>
+                <div className="text-[10px] tracking-wider text-muted-foreground">{l}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <div className="content-wrap">
@@ -147,7 +164,7 @@ export function Discovery({ full = false }: { full?: boolean }) {
             onChange={(e) => setCountry(e.target.value)}
           >
             <option>All countries</option>
-            {[...new Set(data.universities.map((u) => u.country))].map((c) => (
+            {[...new Set(data.universities.map((u) => u.country))].sort().map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
@@ -227,6 +244,9 @@ export function Discovery({ full = false }: { full?: boolean }) {
                 <p className="mt-3 min-h-[54px] text-[12px] leading-[18px] text-muted-foreground">
                   {u.description}
                 </p>
+                <div className="mt-3 text-[10px] text-muted-foreground">
+                  {data.records.filter((r) => r.university_id === u.id).length} published records
+                </div>
                 <div className="mt-4 flex items-center gap-2 text-[10px] text-primary">
                   <Globe2 size={12} /> Official source available
                 </div>

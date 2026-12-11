@@ -191,9 +191,15 @@ function ThreadChat({
             </p>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               {[
-                "Tell me about this university",
-                "What are the admission requirements?",
-                "What programs are available?",
+                university
+                  ? `Tell me about ${university.name}`
+                  : "Which universities can you tell me about?",
+                university
+                  ? `How do I apply to ${university.name}?`
+                  : "How do admissions usually work?",
+                university
+                  ? `Where is ${university.name} located?`
+                  : "Which universities are in Kenya?",
                 "Where can I find official information?",
               ].map((q) => (
                 <Button
