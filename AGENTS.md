@@ -16,3 +16,4 @@
 - Knowledge records are the current source of truth, embedded with the configured native embedding dimensions; chat retrieval reads fresh published records for every question.
 - Every chat thread has a route-derived ID and persisted AI SDK UI messages; the authenticated streaming route adapts typed Gateway events to AI SDK UI streams and persists on completion.
 - Compose chat transcript, messages, composer, and loading state from installed AI Elements; this preserves streaming and accessible chat controls.
+- Chat receives the complete published directory alongside semantically ranked records and recent user-question context; broad lists and follow-ups must not depend on a six-record subset.

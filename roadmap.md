@@ -13,4 +13,6 @@
 
 - [x] Add worldwide universities, compare page, home stats, richer profile tabs and university-aware chat suggestions.
 
+- [x] Diagnose and repair AI retrieval and failed-answer recovery; verify signed-in answers and saved history.
+
 Later releases: voice, document ingestion, expanded program/admissions workflows, notifications, calendar, events, and advanced analytics.

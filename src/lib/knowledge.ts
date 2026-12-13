@@ -43,3 +43,18 @@ export function publishedForUniversity<T extends { status: string; university_id
     (r) => r.status === "published" && (!universityId || r.university_id === universityId),
   );
 }
+
+export function retrievalQuestion(questions: string[]) {
+  return questions.slice(-3).join("\n");
+}
+
+export function rankKnowledge<
+  T extends { status: string; university_id: string; embedding: number[] | null },
+>(records: T[], universityId: string | null, questionVector: number[]) {
+  return publishedForUniversity(records, universityId)
+    .map((record) => ({ record, score: cosineSimilarity(questionVector, record.embedding ?? []) }))
+    .filter(({ score }) => score > 0.15)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map(({ record }) => record);
+}

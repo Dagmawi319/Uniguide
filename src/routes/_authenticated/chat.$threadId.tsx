@@ -4,7 +4,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, validateUIMessages, type UIMessage } from "ai";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Trash2, Copy, ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
+import { Plus, Trash2, Copy, ArrowLeft, ExternalLink, ShieldCheck, RotateCcw } from "lucide-react";
 import { threadQuery, accountQuery, directoryQuery } from "@/lib/queries";
 import { newThread, deleteThread } from "@/lib/data.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -85,7 +85,7 @@ function ThreadChat({
       }),
     [],
   );
-  const { messages, sendMessage, status, error, stop } = useChat({
+  const { messages, sendMessage, status, error, stop, regenerate } = useChat({
     id: threadId,
     messages: initialMessages,
     transport,
@@ -264,9 +264,15 @@ function ThreadChat({
           </Conversation>
         )}
         {error && (
-          <p role="alert" className="px-5 py-2 text-xs text-destructive">
-            The assistant could not finish its answer. Your question is saved. Please try again.
-          </p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-3 px-5 py-2 text-xs text-destructive"
+          >
+            <p>The answer could not finish. Your question remains in this conversation.</p>
+            <Button variant="outline" size="sm" onClick={() => void regenerate()}>
+              <RotateCcw /> Retry answer
+            </Button>
+          </div>
         )}
         <div className="mx-auto w-full max-w-3xl shrink-0 px-5 pb-5 pt-2">
           <PromptInput onSubmit={({ text }) => submit(text)}>
